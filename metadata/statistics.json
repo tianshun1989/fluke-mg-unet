@@ -1,0 +1,22 @@
+{
+  "sample_count": 1202,
+  "splits": {
+    "S1": {
+      "directory": "train",
+      "samples": 704
+    },
+    "S2": {
+      "directory": "val",
+      "samples": 198
+    },
+    "S3": {
+      "directory": "test",
+      "samples": 300
+    }
+  },
+  "image_shape_hw": [
+    480,
+    640
+  ],
+  "verified_image_label_temperature_triplets": 1202
+}
