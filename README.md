@@ -12,8 +12,8 @@ Tian Shun Research Group (Transportation Meteorology and Driving Safety Technolo
 | Split ID | Directory | Samples | Purpose |
 |---|---|---:|---|
 | S1 | train | 704 | Training |
-| S2 | val | 198 | Validation and checkpoint selection |
-| S3 | test | 300 | Same-source auxiliary validation and configuration review |
+| S2 | val | 198 | Validation |
+| S3 | test | 300 | test|
 
 - `images/` contains thermal images, `labels/` contains Labelme puddle polygons in JSON, and `temperature/` contains raw temperature matrices in CSV. Matching files share the same stem.
 - `splits/` lists relative image paths. `metadata/manifest.csv` links each image to its annotation, temperature matrix, and manuscript split.
