@@ -1,0 +1,69 @@
+{
+  "experiment": "D/M/G 2x2x2 full factorial",
+  "status": "protocol frozen before training",
+  "factors": {
+    "D": {
+      "name": "deep_supervision",
+      "auxiliary_heads": ["d2", "d3"],
+      "mask_resize": "nearest",
+      "auxiliary_loss_reduction": "mean",
+      "weight": 0.2,
+      "inference_enabled": false
+    },
+    "M": {
+      "name": "MixStyle",
+      "stages": ["e1", "e2"],
+      "probability": 0.5,
+      "beta_alpha": 0.1,
+      "pairing": "nonzero cyclic shift",
+      "training_only": true
+    },
+    "G": {
+      "name": "multi_level_saliency_decoder",
+      "inputs": ["d1", "e1", "upsampled_d2"],
+      "aligned_channels": 32,
+      "spatial_gate_kernel": 7,
+      "residual_fusion_kernel": 3,
+      "residual_fusion_zero_initialized": true,
+      "extra_boundary_loss": false
+    }
+  },
+  "configurations": ["F000", "F001", "F010", "F011", "F100", "F101", "F110", "F111"],
+  "seeds": [42, 43, 44],
+  "training": {
+    "S1_images": 704,
+    "S2_images": 198,
+    "representation": "robust3",
+    "input_size": 256,
+    "batch_size": 2,
+    "augmentation": "basic",
+    "loss": "0.5 BCEWithLogits + 0.5 SoftDice",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "scheduler": "cosine",
+    "epochs_max": 50,
+    "patience": 10,
+    "checkpoint_selection": "maximum S2 IoU",
+    "fixed_threshold": 0.5,
+    "amp": true
+  },
+  "evaluation": {
+    "S4_images": 300,
+    "S4_role": "same-source non-independent auxiliary validation",
+    "S3_images": 105,
+    "S3_role": "exploratory evaluation after configuration freeze",
+    "S3_used_for_selection": false
+  },
+  "qualification": {
+    "mean_S2_IoU_delta_gt": 0.0,
+    "mean_S4_IoU_delta_gt": 0.0,
+    "positive_paired_seeds_each_domain_at_least": 2,
+    "mean_of_S2_S4_IoU_deltas_at_least": 0.005,
+    "minimum_Boundary_F1_delta_each_domain": -0.005,
+    "maximum_latency_increase_fraction": 0.15,
+    "ranking": ["robust_score", "mean_S2_S4_IoU_delta", "lower_latency"],
+    "robust_score": "min(mean S2 IoU delta, mean S4 IoU delta)",
+    "fallback": "F000"
+  }
+}

@@ -1,0 +1,29 @@
+name: MG-UNet-Roadside
+task: binary_semantic_segmentation
+annotation_format: labelme_polygon
+foreground_class: water puddle
+image_width: 640
+image_height: 480
+manifest: metadata/manifest.csv
+splits:
+  train:
+    paper_id: S1
+    count: 704
+    images: images/train
+    labels: labels/train
+    temperature: temperature/train
+    list: splits/train.txt
+  val:
+    paper_id: S2
+    count: 198
+    images: images/val
+    labels: labels/val
+    temperature: temperature/val
+    list: splits/val.txt
+  test:
+    paper_id: S3
+    count: 300
+    images: images/test
+    labels: labels/test
+    temperature: temperature/test
+    list: splits/test.txt
