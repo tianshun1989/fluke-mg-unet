@@ -1,0 +1,57 @@
+{
+  "variant": "unet_small",
+  "parameters": 8284897,
+  "base_channels": 32,
+  "experiment_label": "F000",
+  "factors": {
+    "deep_supervision": false,
+    "mixstyle": false,
+    "saliency_decoder": false
+  },
+  "mixstyle": {
+    "enabled": false,
+    "probability": 0.5,
+    "alpha": 0.1,
+    "stages": [],
+    "pairing": null
+  },
+  "saliency_decoder": {
+    "enabled": false,
+    "inputs": [],
+    "aligned_channels": null,
+    "spatial_gate_kernel": null,
+    "residual_zero_initialized": false
+  },
+  "seed": 44,
+  "input_size": 256,
+  "input_representation": "robust3",
+  "train_images": 704,
+  "validation_images": 198,
+  "test_images": 105,
+  "include_current_data": false,
+  "independent_test_evaluated": false,
+  "epochs_max": 50,
+  "patience": 10,
+  "batch_size": 2,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "segmentation_loss": "0.5*BCEWithLogits + 0.5*SoftDice",
+  "tta": false,
+  "tta_scales": [],
+  "augmentation": "basic",
+  "lr_schedule": "cosine",
+  "edge_weight": 0.0,
+  "aux_weight": 0.0,
+  "checkpoint_selection": "maximum validation IoU",
+  "threshold": 0.5,
+  "device": "cuda",
+  "amp": true,
+  "amp_initial_scale": 4096.0,
+  "temperature_cache_dir": "C:\\Users\\ROG\\Desktop\\论文文件 - 副本\\thermalrobust_rebuild\\cache\\temperature_npy",
+  "data_integrity": {
+    "queue_manifest": "F:\\论文外部数据集\\ThermalRobust_新增1000标注队列\\annotation_queue_final_1007.csv",
+    "queue_manifest_sha256": "d5a94800afaa22a4ff514ab5995f428eecc1a79cb78c7c36e306719d781c4a7a",
+    "split_sha256": "f0773e0c67b2e2879e75d87b844e58b6db182fa3b79663cb91f4286a9f8871ab"
+  }
+}
