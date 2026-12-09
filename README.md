@@ -22,7 +22,3 @@ Tian Shun Research Group (Transportation Meteorology and Driving Safety Technolo
 - `docs/figures/` contains Figures 1–10. See [Figure index](metadata/figure-index.md) for captions and [Annotation guidelines](metadata/annotation-guidelines.md) for the original annotation protocol.
 
 This dataset is for binary puddle segmentation and uses Labelme polygon annotations. `data.yaml` indexes the dataset. The JSON `imagePath` entries use relative paths. Polygon coordinates, class labels, embedded images, and temperature values are preserved.
-
-S3 is the 300-image same-source auxiliary validation set. Its legacy ID is `test_s4_same_source_holdout`, and its files now use the `s3_` prefix. The packaged dataset contains the 1,202 samples reported in the manuscript. An earlier 105-image cross-session rain set is outside this package.
-
-The configuration filenames `seed1`, `seed2`, and `seed3` correspond to actual training seeds 42, 43, and 44. The JSON `seed` field records the actual seed.
