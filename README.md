@@ -21,7 +21,7 @@ Tian Shun Research Group (Transportation Meteorology and Driving Safety Technolo
 - `scripts/` contains the archived training and experiment scripts. Some defaults reference paths on the original machine. Configure those paths for your local environment before running the scripts.
 - `docs/figures/` contains Figures 1–10. See [Figure index](metadata/figure-index.md) for captions and [Annotation guidelines](metadata/annotation-guidelines.md) for the original annotation protocol.
 
-The directory layout follows the reference YOLO dataset layout. This dataset is for binary puddle segmentation and uses Labelme polygon annotations. `data.yaml` indexes the dataset. The JSON `imagePath` entries use relative paths. Polygon coordinates, class labels, embedded images, and temperature values are preserved.
+This dataset is for binary puddle segmentation and uses Labelme polygon annotations. `data.yaml` indexes the dataset. The JSON `imagePath` entries use relative paths. Polygon coordinates, class labels, embedded images, and temperature values are preserved.
 
 S3 is the 300-image same-source auxiliary validation set. Its legacy ID is `test_s4_same_source_holdout`, and its files now use the `s3_` prefix. The packaged dataset contains the 1,202 samples reported in the manuscript. An earlier 105-image cross-session rain set is outside this package.
 
